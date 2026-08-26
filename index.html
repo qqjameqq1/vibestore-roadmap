@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>回音 · 產品路線圖後台</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel-2:#1d212b; --line:#272c38;
+    --ink:#e8ecf3; --ink-dim:#9aa4b6; --ink-faint:#67718a;
+    --accent:#7c9cff; --accent-soft:#2a3350;
+    --done:#3fbf7f; --done-bg:#123227;
+    --wip:#f2b641; --wip-bg:#332a12;
+    --plan:#5b6478; --plan-bg:#1e222c;
+    --radius:14px;
+    font-synthesis:none;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);
+    font-family:"Inter","Noto Sans TC",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.55}
+  a{color:var(--accent);text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:32px 24px 72px}
+
+  header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;
+    padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:28px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:44px;height:44px;border-radius:12px;background:
+    radial-gradient(120% 120% at 30% 20%,#8ea6ff 0%,#5b73d6 55%,#3a4aa0 100%);
+    display:grid;place-items:center;font-weight:700;font-size:20px;color:#fff;
+    box-shadow:0 4px 18px rgba(92,115,214,.35)}
+  .brand h1{font-size:22px;font-weight:700;letter-spacing:.2px}
+  .brand .sub{color:var(--ink-dim);font-size:13px;margin-top:2px}
+  .meta-badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+  .badge{font-size:12px;padding:5px 11px;border-radius:999px;background:var(--panel-2);
+    border:1px solid var(--line);color:var(--ink-dim);white-space:nowrap}
+  .badge b{color:var(--ink)}
+  .badge.live{color:var(--done);border-color:#204a38;background:var(--done-bg)}
+  .badge.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;
+    background:var(--done);margin-right:6px;vertical-align:middle;box-shadow:0 0 0 3px rgba(63,191,127,.18)}
+
+  /* summary cards */
+  .summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:30px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .kpi .label{font-size:12px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.6px}
+  .kpi .val{font-size:26px;font-weight:700;margin-top:6px}
+  .kpi .val small{font-size:14px;color:var(--ink-dim);font-weight:500}
+  .kpi .bar{height:6px;border-radius:99px;background:var(--panel-2);margin-top:12px;overflow:hidden}
+  .kpi .bar > i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#5b73d6,#8ea6ff)}
+
+  h2.section{font-size:14px;text-transform:uppercase;letter-spacing:1px;color:var(--ink-faint);
+    margin:34px 0 16px;font-weight:600}
+
+  /* phase */
+  .phase{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    margin-bottom:16px;overflow:hidden}
+  .phase-head{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:16px 20px;
+    border-bottom:1px solid var(--line);background:var(--panel-2)}
+  .phase-head .pid{font-size:13px;font-weight:700;color:var(--accent);
+    background:var(--accent-soft);padding:4px 10px;border-radius:8px;white-space:nowrap}
+  .phase-head .pname{font-size:16px;font-weight:600;flex:1;min-width:120px}
+  .phase-head .pwin{font-size:12px;color:var(--ink-faint)}
+  .phase-head .pprog{display:flex;align-items:center;gap:10px;min-width:170px}
+  .phase-head .pprog .track{flex:1;height:7px;border-radius:99px;background:#0e1016;overflow:hidden}
+  .phase-head .pprog .track > i{display:block;height:100%;border-radius:99px}
+  .phase-head .pprog .pct{font-size:12px;color:var(--ink-dim);font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
+
+  .items{padding:6px 8px}
+  .item{display:flex;align-items:flex-start;gap:12px;padding:11px 12px;border-radius:10px}
+  .item + .item{border-top:1px solid var(--line)}
+  .item:hover{background:var(--panel-2)}
+  .chip{font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap;margin-top:1px}
+  .chip.done{color:var(--done);background:var(--done-bg)}
+  .chip.wip{color:var(--wip);background:var(--wip-bg)}
+  .chip.plan{color:var(--ink-dim);background:var(--plan-bg)}
+  .item .body{flex:1}
+  .item .name{font-size:14.5px;font-weight:500}
+  .item .note{font-size:12.5px;color:var(--ink-faint);margin-top:2px}
+  .refs{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .ref{font-size:11px;color:var(--ink-dim);background:#12151c;border:1px solid var(--line);
+    padding:2px 7px;border-radius:6px;font-variant-numeric:tabular-nums}
+
+  /* two column */
+  .cols{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+  @media(max-width:820px){.cols{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .card h3{font-size:15px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+
+  .timeline{list-style:none;position:relative;padding-left:18px}
+  .timeline::before{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:2px;background:var(--line)}
+  .timeline li{position:relative;padding:0 0 16px 6px}
+  .timeline li::before{content:"";position:absolute;left:-18px;top:5px;width:10px;height:10px;border-radius:50%;
+    background:var(--done);box-shadow:0 0 0 3px var(--panel)}
+  .timeline .tl-ver{font-weight:600;font-size:14px}
+  .timeline .tl-meta{font-size:12px;color:var(--ink-faint);margin:1px 0 4px}
+  .timeline .tl-desc{font-size:13px;color:var(--ink-dim)}
+
+  .next{border:1px solid #3a4468;background:linear-gradient(180deg,#191d2b,#161a24)}
+  .next h3 .dot{background:var(--wip)}
+  .next ul{list-style:none;margin-top:4px}
+  .next li{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}
+  .next li:first-child{border-top:none}
+  .next li .n{color:var(--wip);font-weight:700;font-variant-numeric:tabular-nums}
+  .next li .d{color:var(--ink-dim);font-size:12px;margin-top:2px}
+  .gate{margin-top:14px;font-size:12.5px;color:var(--ink-faint);padding:10px 12px;background:#12151c;
+    border-radius:10px;border:1px dashed var(--line)}
+
+  footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:12px;color:var(--ink-faint);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+  .legend{display:flex;gap:14px;flex-wrap:wrap}
+  .legend span{display:flex;align-items:center;gap:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo">回</div>
+      <div>
+        <h1>回音 · 產品路線圖後台</h1>
+        <div class="sub" id="subline"></div>
+      </div>
+    </div>
+    <div class="meta-badges" id="badges"></div>
+  </header>
+
+  <section class="summary" id="summary"></section>
+
+  <h2 class="section">Phase 0 – 5 路線圖</h2>
+  <div id="phases"></div>
+
+  <div class="cols">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--done)"></span>近期交付紀錄</h3>
+      <ul class="timeline" id="timeline"></ul>
+    </div>
+    <div class="card next">
+      <h3><span class="dot"></span>下一步（依進度繼續製作）</h3>
+      <ul id="next"></ul>
+      <div class="gate" id="gate"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--done)"></span>已完成</span>
+      <span><span class="dot" style="background:var(--wip)"></span>進行中 / 規格中</span>
+      <span><span class="dot" style="background:var(--plan)"></span>規劃中</span>
+    </div>
+    <div id="foot"></div>
+  </footer>
+
+</div>
+
+<script>
+/* ============================================================
+   單一資料來源 — 每次進度變更只需更新這個物件即可重繪整頁。
+   狀態值：done | wip | plan
+   資料依據：Multica FASTWEB issue 狀態 + FASTWEB-28 專案 metadata。
+   ============================================================ */
+const ROADMAP = {
+  product: "回音 (resonance)",
+  line: "VibeStore",
+  version: "v0.2",
+  state: "LIVE",
+  deploy: "resonance.vibestore.cc",
+  repo: "qqjameqq1/resonance",
+  branch: "develop",
+  head: "df16a80",
+  updated: "2026-08-26",
+  source: "Multica FASTWEB issues · FASTWEB-28 metadata",
+  phases: [
+    {
+      id:"Phase 0", name:"定位與視覺驗證", window:"Week 1–2",
+      items:[
+        {name:"定位驗證 · Persona · User Journey", status:"done", refs:["FASTWEB-20"]},
+        {name:"10–15 張畫面視覺稿", status:"done", refs:["FASTWEB-21"], note:"14 張手機畫面純靜態 HTML/CSS"},
+      ]
+    },
+    {
+      id:"Phase 1", name:"MVP", window:"Week 3–8",
+      items:[
+        {name:"登入 / 帳號", status:"done", refs:["FASTWEB-23","FASTWEB-24","FASTWEB-26"], note:"Auth + CSRF 修正"},
+        {name:"日記 CRUD", status:"done", refs:["FASTWEB-23","FASTWEB-24","FASTWEB-27"]},
+        {name:"心情", status:"done", refs:["FASTWEB-23"]},
+        {name:"AI 回應", status:"done", refs:["FASTWEB-23","FASTWEB-25"], note:"OpenAI 整合；未放 key 時走 fail-safe 空卡片"},
+        {name:"增量 · 每日一篇＋送出即鎖定＋月曆瀏覽", status:"done", refs:["FASTWEB-29","FASTWEB-30","FASTWEB-31","FASTWEB-32","FASTWEB-33"], note:"v0.2，前後端已上線並驗證"},
+        {name:"匿名分享", status:"plan", refs:[], note:"需 PII 偵測＋內容審核；尚未開規格"},
+        {name:"共鳴 Matching", status:"plan", refs:[], note:"需語意向量 / embedding；尚未開規格"},
+        {name:"「我也是」", status:"plan", refs:[], note:"依附於分享 / Matching"},
+      ]
+    },
+    {
+      id:"Phase 2", name:"記憶與洞察", window:"Week 9–12",
+      items:[
+        {name:"AI Memory", status:"plan", refs:[]},
+        {name:"週報", status:"plan", refs:[]},
+        {name:"30 天情緒趨勢", status:"plan", refs:[], note:"v0.2 月曆心情分佈為前導雛形"},
+        {name:"個人化 Push", status:"plan", refs:[]},
+      ]
+    },
+    {
+      id:"Phase 3", name:"社群互動", window:"Month 4–6",
+      items:[
+        {name:"留言 / 回覆", status:"plan", refs:[]},
+        {name:"收藏", status:"plan", refs:[]},
+        {name:"主題", status:"plan", refs:[]},
+        {name:"AI Moderation", status:"plan", refs:[]},
+      ]
+    },
+    {
+      id:"Phase 4", name:"目標與挑戰", window:"Month 6–9",
+      items:[
+        {name:"AI Goal", status:"plan", refs:[]},
+        {name:"7 / 14 / 30 天小挑戰", status:"plan", refs:[]},
+        {name:"Progress", status:"plan", refs:[]},
+      ]
+    },
+    {
+      id:"Phase 5", name:"變現與深度洞察", window:"Month 6+",
+      items:[
+        {name:"Premium", status:"plan", refs:[]},
+        {name:"Deep Insight", status:"plan", refs:[]},
+        {name:"Monthly Story", status:"plan", refs:[]},
+        {name:"Life Timeline", status:"plan", refs:[]},
+      ]
+    },
+  ],
+  changelog:[
+    {ver:"v0.2", meta:"2026-08-26 · FE+BE LIVE", desc:"月曆式日記瀏覽、每日一篇＋送出即鎖定、暱稱維持不開放；正本 qqjameqq1/resonance 上線並驗證去重與唯一索引。"},
+    {ver:"v1.0", meta:"核心迴路 PWA", desc:"資料模型＋Auth＋Journal API＋OpenAI 整合，PWA app 串 API 契約；AI 逾時、詳情頁、CSRF 等修正。"},
+    {ver:"Phase 0", meta:"視覺驗證", desc:"AI 日記共鳴 App 定位與 14 張手機畫面視覺稿。"},
+  ],
+  next:{
+    title:"Phase 1 剩餘 — 共鳴社交半段",
+    items:[
+      {n:"匿名分享", d:"日記可匿名公開；需 PII 偵測＋內容審核，避免洩漏個資。"},
+      {n:"共鳴 Matching", d:"把心情／內容相近的人配對；核心是語意向量。建議先做輕量 MVP（心情＋標籤／關鍵字），再視效果升級 embedding。"},
+      {n:"「我也是」", d:"對他人分享表達共鳴的最小互動，依附於分享與 Matching。"},
+    ],
+    gate:"狀態：規格研擬中。依規格流程，需求提出者核准規格後才會拆子議題派給阿爾敏（後端）／米卡莎（前端）；任何程式碼變更仍走獨立 Code Review 與 MR/PR 授權 Gate。"
+  }
+};
+
+/* ---------- render ---------- */
+const S = {done:"done", wip:"wip", plan:"plan"};
+const chipLabel = {done:"已完成", wip:"進行中", plan:"規劃中"};
+const barColor = p => p>=100 ? "var(--done)" : p>0 ? "linear-gradient(90deg,#5b73d6,#8ea6ff)" : "var(--plan)";
+
+function phaseProgress(ph){
+  const t = ph.items.length;
+  const d = ph.items.filter(i=>i.status===S.done).length;
+  const w = ph.items.filter(i=>i.status===S.wip).length;
+  return {done:d, total:t, pct: t? Math.round((d + w*0.5)/t*100):0};
+}
+
+const R = ROADMAP;
+document.getElementById("subline").textContent =
+  `${R.product} · ${R.line} 產品線 · 資料來源：${R.source}`;
+
+document.getElementById("badges").innerHTML = [
+  `<span class="badge live">目前 <b>${R.version}</b> ${R.state}</span>`,
+  `<span class="badge">部署 <b>${R.deploy}</b></span>`,
+  `<span class="badge">Repo <b>${R.repo}</b></span>`,
+  `<span class="badge">分支 <b>${R.branch}</b> @ <b>${R.head}</b></span>`,
+  `<span class="badge">更新 <b>${R.updated}</b></span>`,
+].join("");
+
+// summary KPIs
+let allItems=0, allDone=0, allWip=0;
+R.phases.forEach(p=>{allItems+=p.items.length;
+  allDone+=p.items.filter(i=>i.status===S.done).length;
+  allWip+=p.items.filter(i=>i.status===S.wip).length;});
+const overall = Math.round((allDone+allWip*0.5)/allItems*100);
+const phasesDone = R.phases.filter(p=>phaseProgress(p).pct>=100).length;
+const p1 = phaseProgress(R.phases[1]);
+
+document.getElementById("summary").innerHTML = [
+  kpi("整體進度", `${overall}<small>%</small>`, overall),
+  kpi("完成階段", `${phasesDone}<small> / ${R.phases.length}</small>`, phasesDone/R.phases.length*100),
+  kpi("Phase 1 · MVP", `${p1.pct}<small>%</small>`, p1.pct),
+  kpi("已交付項目", `${allDone}<small> / ${allItems}</small>`, allDone/allItems*100),
+].join("");
+
+function kpi(label,val,pct){
+  return `<div class="kpi"><div class="label">${label}</div>
+    <div class="val">${val}</div>
+    <div class="bar"><i style="width:${Math.max(2,pct)}%"></i></div></div>`;
+}
+
+// phases
+document.getElementById("phases").innerHTML = R.phases.map(ph=>{
+  const pr = phaseProgress(ph);
+  const items = ph.items.map(it=>`
+    <div class="item">
+      <span class="chip ${it.status}">${chipLabel[it.status]}</span>
+      <div class="body">
+        <div class="name">${it.name}</div>
+        ${it.note?`<div class="note">${it.note}</div>`:""}
+        ${it.refs&&it.refs.length?`<div class="refs">${it.refs.map(r=>`<span class="ref">${r}</span>`).join("")}</div>`:""}
+      </div>
+    </div>`).join("");
+  return `<div class="phase">
+    <div class="phase-head">
+      <span class="pid">${ph.id}</span>
+      <span class="pname">${ph.name}</span>
+      <span class="pwin">${ph.window}</span>
+      <span class="pprog">
+        <span class="track"><i style="width:${Math.max(2,pr.pct)}%;background:${barColor(pr.pct)}"></i></span>
+        <span class="pct">${pr.pct}%</span>
+      </span>
+    </div>
+    <div class="items">${items}</div>
+  </div>`;
+}).join("");
+
+// changelog
+document.getElementById("timeline").innerHTML = R.changelog.map(c=>`
+  <li><div class="tl-ver">${c.ver}</div>
+    <div class="tl-meta">${c.meta}</div>
+    <div class="tl-desc">${c.desc}</div></li>`).join("");
+
+// next
+document.getElementById("next").innerHTML =
+  `<li style="border-top:none;font-weight:600;color:var(--ink)">${R.next.title}</li>` +
+  R.next.items.map((x,i)=>`<li><span class="n">${i+1}.</span>
+    <div><div>${x.n}</div><div class="d">${x.d}</div></div></li>`).join("");
+document.getElementById("gate").textContent = R.next.gate;
+
+document.getElementById("foot").textContent =
+  `回音產品路線圖後台 · 生成 ${R.updated} · 單檔可攜、資料驅動，每次進度變更更新 ROADMAP 物件即重繪`;
+</script>
+</body>
+</html>
