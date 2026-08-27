@@ -163,13 +163,13 @@
 const ROADMAP = {
   product: "回音 (resonance)",
   line: "VibeStore",
-  version: "v0.2",
+  version: "v0.3",
   state: "LIVE",
   deploy: "resonance.vibestore.cc",
   repo: "qqjameqq1/resonance",
-  branch: "develop",
-  head: "df16a80",
-  updated: "2026-08-26",
+  branch: "main",
+  head: "82e0602",
+  updated: "2026-08-27",
   source: "Multica FASTWEB issues · FASTWEB-28 metadata",
   phases: [
     {
@@ -187,9 +187,9 @@ const ROADMAP = {
         {name:"心情", status:"done", refs:["FASTWEB-23"]},
         {name:"AI 回應", status:"done", refs:["FASTWEB-23","FASTWEB-25"], note:"OpenAI 整合；未放 key 時走 fail-safe 空卡片"},
         {name:"增量 · 每日一篇＋送出即鎖定＋月曆瀏覽", status:"done", refs:["FASTWEB-29","FASTWEB-30","FASTWEB-31","FASTWEB-32","FASTWEB-33"], note:"v0.2，前後端已上線並驗證"},
-        {name:"匿名分享", status:"wip", refs:["FASTWEB-35","FASTWEB-36","FASTWEB-37"], note:"BE＋FE 已建 PR（#3／#4）並過審，待合併進 main（分享 API＋PII＋內容審核）"},
-        {name:"共鳴 Matching", status:"plan", refs:["FASTWEB-38"], note:"語意向量 / embedding（一步到位）；Stage 2 backlog"},
-        {name:"「我也是」", status:"plan", refs:["FASTWEB-39"], note:"依附於分享；Stage 2 backlog"},
+        {name:"匿名分享", status:"done", refs:["FASTWEB-35","FASTWEB-36","FASTWEB-37","FASTWEB-40"], note:"分享 API＋PII 偵測＋OpenAI 內容審核、公開序列化不含身分；PR #3／#4 合併 main、已部署上線。前端 live 收尾 FASTWEB-40 已過審待併"},
+        {name:"共鳴 Matching", status:"wip", refs:["FASTWEB-38"], note:"OpenAI embedding 配相近分享；規格經核准、開發中（Stage 2）"},
+        {name:"「我也是」", status:"wip", refs:["FASTWEB-39"], note:"對分享的共鳴反應＋計數；規格經核准、開發中（Stage 2）"},
       ]
     },
     {
@@ -229,18 +229,19 @@ const ROADMAP = {
     },
   ],
   changelog:[
+    {ver:"v0.3", meta:"2026-08-27 · 匿名分享 LIVE", desc:"匿名分享到共鳴 feed＋隨時撤回，發佈前 PII 偵測＋OpenAI 內容審核，公開序列化不含作者身分；PR #3／#4 合併進 main（82e0602）並部署上線 resonance.vibestore.cc。"},
     {ver:"v0.2", meta:"2026-08-26 · FE+BE LIVE", desc:"月曆式日記瀏覽、每日一篇＋送出即鎖定、暱稱維持不開放；正本 qqjameqq1/resonance 上線並驗證去重與唯一索引。"},
     {ver:"v1.0", meta:"核心迴路 PWA", desc:"資料模型＋Auth＋Journal API＋OpenAI 整合，PWA app 串 API 契約；AI 逾時、詳情頁、CSRF 等修正。"},
     {ver:"Phase 0", meta:"視覺驗證", desc:"AI 日記共鳴 App 定位與 14 張手機畫面視覺稿。"},
   ],
   next:{
-    title:"Phase 1 剩餘 — 共鳴社交半段",
+    title:"Phase 1 收尾 — Stage 2（開發中）",
     items:[
-      {n:"匿名分享", d:"日記可匿名公開；需 PII 偵測＋內容審核，避免洩漏個資。"},
-      {n:"共鳴 Matching", d:"把心情／內容相近的人配對；核心是語意向量。建議先做輕量 MVP（心情＋標籤／關鍵字），再視效果升級 embedding。"},
-      {n:"「我也是」", d:"對他人分享表達共鳴的最小互動，依附於分享與 Matching。"},
+      {n:"共鳴 Matching", d:"對每則分享產生 OpenAI embedding，配出語意最近的其他匿名分享；MVP 用 jsonb 陣列在 app 端算 cosine，全程匿名。開發中（FASTWEB-38）。"},
+      {n:"「我也是」", d:"對他人匿名分享的最小共鳴互動（反應＋計數），feed 帶真實 metooCount，不顯示誰按過。開發中（FASTWEB-39）。"},
+      {n:"前端 live 收尾", d:"FASTWEB-40：feed 分頁對齊 offset、422 審核原因顯示；已過審、待併入 main 後隨線上更新。"},
     ],
-    gate:"狀態：Stage 1 匿名分享前後端 PR 已建立並經核對（BE PR #3 head 04972dce／FE PR #4 head 2dfab33，都對 main、mergeable CLEAN、無 CI），待合併。Stage 2 共鳴 Matching＋我也是為 backlog（FASTWEB-38／FASTWEB-39），Stage 1 併入後提升。規格與協調中心 FASTWEB-35。"
+    gate:"狀態：Stage 1 匿名分享已合併並部署上線（main@82e0602 → resonance.vibestore.cc，GET /api/shares 已上線）。Stage 2 共鳴 Matching（FASTWEB-38）＋我也是（FASTWEB-39）規格經需求方核准、已派工開發中。前端 live 收尾 FASTWEB-40 已過審待併。規格與協調中心 FASTWEB-35。"
   }
 };
 
