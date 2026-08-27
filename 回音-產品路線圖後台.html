@@ -187,7 +187,7 @@ const ROADMAP = {
         {name:"心情", status:"done", refs:["FASTWEB-23"]},
         {name:"AI 回應", status:"done", refs:["FASTWEB-23","FASTWEB-25"], note:"OpenAI 整合；未放 key 時走 fail-safe 空卡片"},
         {name:"增量 · 每日一篇＋送出即鎖定＋月曆瀏覽", status:"done", refs:["FASTWEB-29","FASTWEB-30","FASTWEB-31","FASTWEB-32","FASTWEB-33"], note:"v0.2，前後端已上線並驗證"},
-        {name:"匿名分享", status:"wip", refs:["FASTWEB-35","FASTWEB-36","FASTWEB-37"], note:"分享 API＋PII 偵測＋內容審核；已開工（BE 阿爾敏／FE 米卡莎）"},
+        {name:"匿名分享", status:"wip", refs:["FASTWEB-35","FASTWEB-36","FASTWEB-37"], note:"BE＋FE 已交付並通過獨立 Code Review，待 PR 授權（分享 API＋PII＋內容審核）"},
         {name:"共鳴 Matching", status:"plan", refs:["FASTWEB-38"], note:"語意向量 / embedding（一步到位）；Stage 2 backlog"},
         {name:"「我也是」", status:"plan", refs:["FASTWEB-39"], note:"依附於分享；Stage 2 backlog"},
       ]
@@ -240,7 +240,7 @@ const ROADMAP = {
       {n:"共鳴 Matching", d:"把心情／內容相近的人配對；核心是語意向量。建議先做輕量 MVP（心情＋標籤／關鍵字），再視效果升級 embedding。"},
       {n:"「我也是」", d:"對他人分享表達共鳴的最小互動，依附於分享與 Matching。"},
     ],
-    gate:"狀態：已開工。Stage 1 匿名分享已派工（FASTWEB-36 後端阿爾敏／FASTWEB-37 前端米卡莎，進行中）；Stage 2 共鳴 Matching＋我也是為 backlog（FASTWEB-38／FASTWEB-39），Stage 1 契約落地後提升。規格與協調中心 FASTWEB-35。程式碼變更走獨立 Code Review 與 MR/PR 授權 Gate。"
+    gate:"狀態：Stage 1 匿名分享前後端都通過獨立 Code Review（BE FASTWEB-36 commit 04972dce／FE FASTWEB-37 commit 2dfab33），現等 ED神 授權建 PR（尚無 PR）。Stage 2 共鳴 Matching＋我也是為 backlog（FASTWEB-38／FASTWEB-39），Stage 1 併入後提升。規格與協調中心 FASTWEB-35。"
   }
 };
 
