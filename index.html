@@ -163,12 +163,12 @@
 const ROADMAP = {
   product: "回音 (resonance)",
   line: "VibeStore",
-  version: "v0.4",
+  version: "v0.5",
   state: "LIVE",
   deploy: "resonance.vibestore.cc",
   repo: "qqjameqq1/resonance",
   branch: "main",
-  head: "c0d2d28",
+  head: "6415ee0",
   updated: "2026-09-03",
   source: "Multica FASTWEB issues · FASTWEB-28 metadata",
   phases: [
@@ -188,7 +188,7 @@ const ROADMAP = {
         {name:"AI 回應", status:"done", refs:["FASTWEB-23","FASTWEB-25"], note:"OpenAI 整合；未放 key 時走 fail-safe 空卡片"},
         {name:"增量 · 每日一篇＋送出即鎖定＋月曆瀏覽", status:"done", refs:["FASTWEB-29","FASTWEB-30","FASTWEB-31","FASTWEB-32","FASTWEB-33"], note:"v0.2，前後端已上線並驗證"},
         {name:"匿名分享", status:"done", refs:["FASTWEB-35","FASTWEB-36","FASTWEB-37","FASTWEB-40"], note:"分享 API＋PII 偵測＋OpenAI 內容審核、公開序列化不含身分；含 FASTWEB-40 live 收尾（分頁 offset＋422 明確原因），已部署上線"},
-        {name:"共鳴 Matching", status:"wip", refs:["FASTWEB-38"], note:"後端已上線：發佈算 OpenAI embedding、GET /api/shares/:id/resonances 回語意相近分享（匿名）。前端「看相近」UI 尚未做"},
+        {name:"共鳴 Matching", status:"done", refs:["FASTWEB-38","FASTWEB-42"], note:"發佈算 OpenAI embedding、GET /api/shares/:id/resonances 回語意相近分享；前端 feed 每則可展開「看相近的分享」。前後端都已部署上線"},
         {name:"「我也是」", status:"done", refs:["FASTWEB-39","FASTWEB-41"], note:"後端 share_reactions＋POST/DELETE metoo、feed 帶真實 metooCount；前端按鈕／計數／樂觀更新。前後端都已部署上線"},
       ]
     },
@@ -229,6 +229,7 @@ const ROADMAP = {
     },
   ],
   changelog:[
+    {ver:"v0.5", meta:"2026-09-03 · 共鳴 Matching 前端 LIVE", desc:"共鳴 feed 每則分享可展開「看相近的分享」，串已上線的 resonances 端點、沿用匿名卡片樣式、含載入／空／錯誤態；直接進 main（6415ee0，需求方免除 MR）並部署上線。Phase 1 MVP 全數完成。"},
     {ver:"v0.4", meta:"2026-09-03 · Matching 後端＋我也是 LIVE", desc:"共鳴 Matching 後端（OpenAI embedding＋resonances 端點）與「我也是」前後端（share_reactions＋metoo API＋按鈕計數）合併進 main（c0d2d28）並部署上線；含 FASTWEB-40 live 收尾。前端 Matching「看相近」UI 待做。"},
     {ver:"v0.3", meta:"2026-08-27 · 匿名分享 LIVE", desc:"匿名分享到共鳴 feed＋隨時撤回，發佈前 PII 偵測＋OpenAI 內容審核，公開序列化不含作者身分；PR #3／#4 合併進 main（82e0602）並部署上線 resonance.vibestore.cc。"},
     {ver:"v0.2", meta:"2026-08-26 · FE+BE LIVE", desc:"月曆式日記瀏覽、每日一篇＋送出即鎖定、暱稱維持不開放；正本 qqjameqq1/resonance 上線並驗證去重與唯一索引。"},
@@ -236,13 +237,12 @@ const ROADMAP = {
     {ver:"Phase 0", meta:"視覺驗證", desc:"AI 日記共鳴 App 定位與 14 張手機畫面視覺稿。"},
   ],
   next:{
-    title:"Phase 1 收尾 — 只差 Matching 前端",
+    title:"Phase 1 MVP 已全數完成 — 下一步 Phase 2",
     items:[
-      {n:"共鳴 Matching 前端 UI", d:"後端 resonances 端點已上線；還差前端「看跟這則相近的分享」入口與畫面，把 Matching 變成使用者看得到的功能。"},
-      {n:"真後端整合回歸", d:"線上已跑 migrate（embedding＋share_reactions），可對真 Postgres 補一輪分享→我也是→resonances 的端到端回歸。"},
-      {n:"進入 Phase 2", d:"AI Memory／週報／30 天情緒趨勢／個人化 Push，待需求方排序。"},
+      {n:"真後端整合回歸", d:"線上已跑 migrate（embedding＋share_reactions）；可補一輪對真 Postgres 的端到端回歸：分享 → 我也是 → 看相近。"},
+      {n:"Phase 2 排序", d:"AI Memory／週報／30 天情緒趨勢／個人化 Push，待需求方決定先做哪一項。"},
     ],
-    gate:"狀態：Phase 1 MVP 核心已全數上線——匿名分享（含 FASTWEB-40 收尾）、共鳴 Matching 後端、「我也是」前後端都合併進 main（c0d2d28）並部署到 resonance.vibestore.cc（/api/shares、/resonances、/metoo 皆已上線）。唯一未完成：Matching 的前端 UI。協調中心 FASTWEB-35。"
+    gate:"狀態：Phase 1 MVP 已全數完成並上線——匿名分享（含 FASTWEB-40 收尾）、共鳴 Matching（後端 embedding＋resonances、前端「看相近的分享」）、「我也是」前後端，全部在 main（6415ee0）並部署到 resonance.vibestore.cc。下一步進 Phase 2，待需求方排序。協調中心 FASTWEB-35。"
   }
 };
 
