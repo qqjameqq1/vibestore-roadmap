@@ -163,12 +163,12 @@
 const ROADMAP = {
   product: "回音 (resonance)",
   line: "VibeStore",
-  version: "v0.5",
+  version: "v0.6",
   state: "LIVE",
   deploy: "resonance.vibestore.cc",
   repo: "qqjameqq1/resonance",
   branch: "main",
-  head: "6415ee0",
+  head: "f2afd87",
   updated: "2026-09-03",
   source: "Multica FASTWEB issues · FASTWEB-28 metadata",
   phases: [
@@ -197,7 +197,7 @@ const ROADMAP = {
       items:[
         {name:"AI Memory", status:"plan", refs:[]},
         {name:"週報", status:"plan", refs:[]},
-        {name:"30 天情緒趨勢", status:"plan", refs:[], note:"v0.2 月曆心情分佈為前導雛形"},
+        {name:"30 天情緒趨勢", status:"done", refs:["FASTWEB-43","FASTWEB-44","FASTWEB-45"], note:"GET /api/insights/mood-trend 聚合自己的日記（Asia/Taipei）＋洞察畫面：心情分佈、逐日心情、常見情緒、記錄天數。前後端已部署上線"},
         {name:"個人化 Push", status:"plan", refs:[]},
       ]
     },
@@ -229,6 +229,7 @@ const ROADMAP = {
     },
   ],
   changelog:[
+    {ver:"v0.6", meta:"2026-09-03 · Phase 2 首發：30 天情緒趨勢 LIVE", desc:"新增 GET /api/insights/mood-trend（只聚合呼叫者自己的日記、Asia/Taipei entryDate、不需 migration）與「洞察」畫面（心情分佈／逐日心情／常見情緒／記錄天數，含空與錯誤態）；直接進 main（f2afd87）並部署上線。"},
     {ver:"v0.5", meta:"2026-09-03 · 共鳴 Matching 前端 LIVE", desc:"共鳴 feed 每則分享可展開「看相近的分享」，串已上線的 resonances 端點、沿用匿名卡片樣式、含載入／空／錯誤態；直接進 main（6415ee0，需求方免除 MR）並部署上線。Phase 1 MVP 全數完成。"},
     {ver:"v0.4", meta:"2026-09-03 · Matching 後端＋我也是 LIVE", desc:"共鳴 Matching 後端（OpenAI embedding＋resonances 端點）與「我也是」前後端（share_reactions＋metoo API＋按鈕計數）合併進 main（c0d2d28）並部署上線；含 FASTWEB-40 live 收尾。前端 Matching「看相近」UI 待做。"},
     {ver:"v0.3", meta:"2026-08-27 · 匿名分享 LIVE", desc:"匿名分享到共鳴 feed＋隨時撤回，發佈前 PII 偵測＋OpenAI 內容審核，公開序列化不含作者身分；PR #3／#4 合併進 main（82e0602）並部署上線 resonance.vibestore.cc。"},
@@ -237,12 +238,13 @@ const ROADMAP = {
     {ver:"Phase 0", meta:"視覺驗證", desc:"AI 日記共鳴 App 定位與 14 張手機畫面視覺稿。"},
   ],
   next:{
-    title:"Phase 1 MVP 已全數完成 — 下一步 Phase 2",
+    title:"Phase 2 進行中 — 下一項待排",
     items:[
-      {n:"真後端整合回歸", d:"線上已跑 migrate（embedding＋share_reactions）；可補一輪對真 Postgres 的端到端回歸：分享 → 我也是 → 看相近。"},
-      {n:"Phase 2 排序", d:"AI Memory／週報／30 天情緒趨勢／個人化 Push，待需求方決定先做哪一項。"},
+      {n:"AI Memory", d:"讓 AI 回應能參照使用者過去的日記。可直接重用 Matching 建好的 embedding＋cosine 基礎設施，對過往日記做語意檢索。"},
+      {n:"週報", d:"每週一份回顧摘要，吃 30 天趨勢與 AI Memory 的成果。"},
+      {n:"個人化 Push", d:"VAPID／訂閱儲存／排程，基礎建設最重，建議放最後。"},
     ],
-    gate:"狀態：Phase 1 MVP 已全數完成並上線——匿名分享（含 FASTWEB-40 收尾）、共鳴 Matching（後端 embedding＋resonances、前端「看相近的分享」）、「我也是」前後端，全部在 main（6415ee0）並部署到 resonance.vibestore.cc。下一步進 Phase 2，待需求方排序。協調中心 FASTWEB-35。"
+    gate:"狀態：Phase 1 MVP 全數上線；Phase 2 首項「30 天情緒趨勢」前後端已完成 Code Review、直接進 main（f2afd87）並部署到 resonance.vibestore.cc（/api/insights/mood-trend 已上線）。Phase 2 其餘三項（AI Memory／週報／個人化 Push）待需求方排序。協調中心 FASTWEB-43。"
   }
 };
 
