@@ -163,12 +163,12 @@
 const ROADMAP = {
   product: "回音 (resonance)",
   line: "VibeStore",
-  version: "v0.8",
+  version: "v0.9",
   state: "LIVE",
   deploy: "resonance.vibestore.cc",
   repo: "qqjameqq1/resonance",
   branch: "main",
-  head: "7bad679",
+  head: "cb7e2f1",
   updated: "2026-09-03",
   source: "Multica FASTWEB issues · FASTWEB-28 metadata",
   phases: [
@@ -205,7 +205,7 @@ const ROADMAP = {
       id:"Phase 3", name:"社群互動", window:"Month 4–6",
       items:[
         {name:"留言 / 回覆", status:"plan", refs:[]},
-        {name:"收藏", status:"plan", refs:[]},
+        {name:"收藏", status:"done", refs:["FASTWEB-46"], note:"share_bookmarks 表＋收藏／取消端點＋「我的收藏」清單；feed 帶 viewer 專屬 bookmarkedByMe。收藏是私人的，永不外露是誰收藏。已部署上線"},
         {name:"主題", status:"plan", refs:[]},
         {name:"AI Moderation", status:"plan", refs:[]},
       ]
@@ -229,6 +229,7 @@ const ROADMAP = {
     },
   ],
   changelog:[
+    {ver:"v0.9", meta:"2026-09-04 · Phase 3 首發：收藏 LIVE", desc:"share_bookmarks（0008）＋ POST/DELETE /api/shares/:id/bookmark ＋ GET /api/shares/bookmarks（依收藏時間新到舊）；feed 多 viewer 專屬 bookmarkedByMe，前端收藏鈕與「我的收藏」頁。已部署上線（main cb7e2f1）。"},
     {ver:"v0.8", meta:"2026-09-04 · 個人化 Push LIVE — Phase 2 全數完成", desc:"push_subscriptions（0007）＋ /api/push 訂閱端點 ＋ Web Push VAPID ＋ 每小時整點提醒排程；VAPID 金鑰已產生並寫入部署環境，重啟後排程確認啟動。Phase 2 記憶與洞察四項全部完成並上線（main 7bad679）。"},
     {ver:"v0.7", meta:"2026-09-04 · AI Memory ＋ 週報 LIVE", desc:"AI Memory：日記寫入 embedding（0005），AI 回應前先檢索使用者自己的相關過去日記當脈絡；週報：weekly_reports（0006）＋ GET /api/insights/weekly 一週回顧。migration 先於起服務、既有 4 篇日記 embedding 已補算完成，全部部署上線（main 5281687）。"},
     {ver:"v0.6", meta:"2026-09-03 · Phase 2 首發：30 天情緒趨勢 LIVE", desc:"新增 GET /api/insights/mood-trend（只聚合呼叫者自己的日記、Asia/Taipei entryDate、不需 migration）與「洞察」畫面（心情分佈／逐日心情／常見情緒／記錄天數，含空與錯誤態）；直接進 main（f2afd87）並部署上線。"},
@@ -240,12 +241,12 @@ const ROADMAP = {
     {ver:"Phase 0", meta:"視覺驗證", desc:"AI 日記共鳴 App 定位與 14 張手機畫面視覺稿。"},
   ],
   next:{
-    title:"Phase 2 全數完成 — 下一步 Phase 3",
+    title:"Phase 3 進行中 — 下一項：留言／回覆＋AI Moderation",
     items:[
-      {n:"Phase 3 社群互動", d:"留言／回覆、收藏、主題、AI Moderation。待需求方排序後開工。"},
-      {n:"真實使用回歸", d:"線上可寫日記→看洞察／上週回顧→開啟每日提醒；建議用真帳號跑一輪，確認 AI Memory 有引用過去日記、推播真的收得到。"},
+      {n:"留言／回覆 ＋ AI Moderation", d:"Phase 3 的主菜。留言是使用者產生內容，發表前必須過 PII 偵測＋內容審核（重用分享那條防線），兩項綁在一起做才安全。"},
+      {n:"主題", d:"日記已有 AI 產生的 topics，可直接拿來把分享分組／篩選。"},
     ],
-    gate:"狀態：Phase 1 與 Phase 2 均已全數完成並上線（main 7bad679 → resonance.vibestore.cc）。Phase 2 四項：30 天情緒趨勢、AI Memory、週報、個人化 Push；migration 已套用到 0007、日記 embedding 已補算、VAPID 金鑰已設定且提醒排程運作中。下一步 Phase 3 社群互動，待需求方排序。協調中心 FASTWEB-43。"
+    gate:"狀態：Phase 1、Phase 2 全數上線；Phase 3 首項「收藏」已完成並部署（main cb7e2f1 → resonance.vibestore.cc，migration 到 0008）。Phase 3 剩「留言／回覆＋AI Moderation」與「主題」。協調中心 FASTWEB-46。"
   }
 };
 
