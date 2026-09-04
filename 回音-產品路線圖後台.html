@@ -163,12 +163,12 @@
 const ROADMAP = {
   product: "回音 (resonance)",
   line: "VibeStore",
-  version: "v1.2",
+  version: "v1.3",
   state: "LIVE",
   deploy: "resonance.vibestore.cc",
   repo: "qqjameqq1/resonance",
   branch: "main",
-  head: "b6304cd",
+  head: "264d2c3",
   updated: "2026-09-03",
   source: "Multica FASTWEB issues · FASTWEB-28 metadata",
   phases: [
@@ -213,9 +213,9 @@ const ROADMAP = {
     {
       id:"Phase 4", name:"目標與挑戰", window:"Month 6–9",
       items:[
-        {name:"AI Goal", status:"plan", refs:[]},
-        {name:"7 / 14 / 30 天小挑戰", status:"plan", refs:[]},
-        {name:"Progress", status:"plan", refs:[]},
+        {name:"AI Goal", status:"done", refs:["FASTWEB-47"], note:"GET /api/goals/suggestions 依使用者自己的日記主題／情緒給建議目標，每則附「呼應哪個主題／情緒」；沒 key 或失敗回空陣列不擋畫面。已上線並實測"},
+        {name:"7 / 14 / 30 天小挑戰", status:"done", refs:["FASTWEB-47"], note:"goals＋goal_checkins（0011），每天一則靠唯一索引擋併發；durationDays 僅接受 7／14／30。已上線並實測"},
+        {name:"Progress", status:"done", refs:["FASTWEB-47"], note:"進度全部是衍生值（checkedDays／currentStreak／checkedToday／dayNumber），不另存計數避免與打卡不同步。已上線並實測"},
       ]
     },
     {
@@ -229,6 +229,7 @@ const ROADMAP = {
     },
   ],
   changelog:[
+    {ver:"v1.3", meta:"2026-09-04 · Phase 4 目標與挑戰 LIVE", desc:"小目標＋7／14／30 天挑戰＋每日打卡＋衍生 Progress（0011），以及依自己日記主題產生的 AI 建議小目標。線上實測：打卡 idempotent、取消打卡正確、durationDays 驗證回 400、別人的 goal id 一律 404（不是 403）、AI 建議三則且都標明呼應的主題。Phase 4 三項全數完成。"},
     {ver:"v1.2", meta:"2026-09-04 · 留言洗版防護與分頁", desc:"留言限流（每分鐘 5 則／每小時 30 則，滑動視窗，已刪除的留言仍計入額度，限流排在 OpenAI 審核之前）＋留言分頁（items／nextOffset）。線上實測：第 6 則被 429 擋下並附 Retry-After，刪掉一則後再試仍被擋，分頁邊界正確。"},
     {ver:"v1.1", meta:"2026-09-04 · 主題 LIVE — Phase 3 全數完成", desc:"分享快照 AI topics（0010）＋ GET /api/shares/topics 聚合統計 ＋ feed ?topic= 篩選。線上實測：日記產生主題、分享帶著主題、依主題篩選抓得到該則、主題統計不外洩身分或內容，測試資料已清除。Phase 3 社群互動四項全數完成。"},
     {ver:"v1.0", meta:"2026-09-04 · 留言／回覆＋AI Moderation LIVE", desc:"share_comments（0009）＋留言／單層回覆／作者刪除（tombstone）；發表前過 PII＋內容審核，命中回 422 並帶明確原因。已部署上線（main e533a2d），並以真實帳號在線上實測：含個資的留言被擋、乾淨留言可發、留言串不含任何身分欄位，測試資料已清除。"},
@@ -244,12 +245,12 @@ const ROADMAP = {
     {ver:"Phase 0", meta:"視覺驗證", desc:"AI 日記共鳴 App 定位與 14 張手機畫面視覺稿。"},
   ],
   next:{
-    title:"Phase 3 全數完成 — 下一步 Phase 4",
+    title:"Phase 4 全數完成 — 只剩 Phase 5",
     items:[
-      {n:"Phase 4 目標與挑戰", d:"AI Goal、7／14／30 天小挑戰、Progress。待需求方排序後開工。"},
-      {n:"真實使用回歸", d:"線上已可寫日記→AI 回應（含記憶）→匿名分享→我也是／收藏／留言→看相近／主題篩選→洞察與週報→每日提醒。建議用真帳號整輪走一次。"},
+      {n:"Phase 5 變現與深度洞察", d:"Premium、Deep Insight、Monthly Story、Life Timeline。路線圖最後一段。"},
+      {n:"真實使用回歸", d:"線上已可走完整條：日記→AI 回應（含記憶）→匿名分享→我也是／收藏／留言→相近分享／主題→洞察／週報→提醒→小目標與挑戰。"},
     ],
-    gate:"狀態：Phase 1、Phase 2、Phase 3 全數完成並上線（main 8e5fd26 → resonance.vibestore.cc，migration 到 0010）。Phase 3 四項：收藏、留言／回覆、AI Moderation、主題，其中留言審核與主題篩選都已用真實帳號在線上實測通過。下一步 Phase 4 目標與挑戰，待需求方排序。協調中心 FASTWEB-46。"
+    gate:"狀態：Phase 1～4 全數完成並上線（main 264d2c3 → resonance.vibestore.cc，migration 到 0011）。Phase 4 的打卡、進度、隱私（別人的 goal id 回 404）與 AI 建議都已用真實帳號在線上實測通過。只剩 Phase 5 變現與深度洞察。協調中心 FASTWEB-47。"
   }
 };
 
