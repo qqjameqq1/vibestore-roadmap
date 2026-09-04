@@ -163,12 +163,12 @@
 const ROADMAP = {
   product: "回音 (resonance)",
   line: "VibeStore",
-  version: "v0.7",
+  version: "v0.8",
   state: "LIVE",
   deploy: "resonance.vibestore.cc",
   repo: "qqjameqq1/resonance",
   branch: "main",
-  head: "5281687",
+  head: "7bad679",
   updated: "2026-09-03",
   source: "Multica FASTWEB issues · FASTWEB-28 metadata",
   phases: [
@@ -198,7 +198,7 @@ const ROADMAP = {
         {name:"AI Memory", status:"done", refs:["FASTWEB-43"], note:"日記存 embedding，產生 AI 回應前先檢索同一位使用者過去的相關日記當作脈絡；無 key／無過去紀錄時退回原本行為。已部署上線並補算既有日記"},
         {name:"週報", status:"done", refs:["FASTWEB-43"], note:"weekly_reports 表＋GET /api/insights/weekly，把一週日記摘要收成一段回顧，顯示在洞察頁。已部署上線"},
         {name:"30 天情緒趨勢", status:"done", refs:["FASTWEB-43","FASTWEB-44","FASTWEB-45"], note:"GET /api/insights/mood-trend 聚合自己的日記（Asia/Taipei）＋洞察畫面：心情分佈、逐日心情、常見情緒、記錄天數。前後端已部署上線"},
-        {name:"個人化 Push", status:"plan", refs:[]},
+        {name:"個人化 Push", status:"done", refs:["FASTWEB-43"], note:"push_subscriptions 表＋訂閱／取消端點＋Web Push（VAPID）＋每小時整點排程（Asia/Taipei）的每日提醒；前端提醒卡與瀏覽器授權。已部署上線、VAPID 金鑰已設定，排程運作中"},
       ]
     },
     {
@@ -229,6 +229,7 @@ const ROADMAP = {
     },
   ],
   changelog:[
+    {ver:"v0.8", meta:"2026-09-04 · 個人化 Push LIVE — Phase 2 全數完成", desc:"push_subscriptions（0007）＋ /api/push 訂閱端點 ＋ Web Push VAPID ＋ 每小時整點提醒排程；VAPID 金鑰已產生並寫入部署環境，重啟後排程確認啟動。Phase 2 記憶與洞察四項全部完成並上線（main 7bad679）。"},
     {ver:"v0.7", meta:"2026-09-04 · AI Memory ＋ 週報 LIVE", desc:"AI Memory：日記寫入 embedding（0005），AI 回應前先檢索使用者自己的相關過去日記當脈絡；週報：weekly_reports（0006）＋ GET /api/insights/weekly 一週回顧。migration 先於起服務、既有 4 篇日記 embedding 已補算完成，全部部署上線（main 5281687）。"},
     {ver:"v0.6", meta:"2026-09-03 · Phase 2 首發：30 天情緒趨勢 LIVE", desc:"新增 GET /api/insights/mood-trend（只聚合呼叫者自己的日記、Asia/Taipei entryDate、不需 migration）與「洞察」畫面（心情分佈／逐日心情／常見情緒／記錄天數，含空與錯誤態）；直接進 main（f2afd87）並部署上線。"},
     {ver:"v0.5", meta:"2026-09-03 · 共鳴 Matching 前端 LIVE", desc:"共鳴 feed 每則分享可展開「看相近的分享」，串已上線的 resonances 端點、沿用匿名卡片樣式、含載入／空／錯誤態；直接進 main（6415ee0，需求方免除 MR）並部署上線。Phase 1 MVP 全數完成。"},
@@ -239,12 +240,12 @@ const ROADMAP = {
     {ver:"Phase 0", meta:"視覺驗證", desc:"AI 日記共鳴 App 定位與 14 張手機畫面視覺稿。"},
   ],
   next:{
-    title:"Phase 2 剩最後一項 — 個人化 Push",
+    title:"Phase 2 全數完成 — 下一步 Phase 3",
     items:[
-      {n:"個人化 Push", d:"Phase 2 最後一項：VAPID 金鑰、推播訂閱儲存、送出時機與排程。基礎建設較重，需求方確認後再開工。"},
-      {n:"真實使用回歸", d:"線上已可寫日記→看洞察→看上週回顧；可補一輪真帳號端到端回歸，確認 AI Memory 真的有引用到過去日記。"},
+      {n:"Phase 3 社群互動", d:"留言／回覆、收藏、主題、AI Moderation。待需求方排序後開工。"},
+      {n:"真實使用回歸", d:"線上可寫日記→看洞察／上週回顧→開啟每日提醒；建議用真帳號跑一輪，確認 AI Memory 有引用過去日記、推播真的收得到。"},
     ],
-    gate:"狀態：Phase 1 MVP 全數上線；Phase 2 已完成三項並部署——30 天情緒趨勢、AI Memory、週報（main 5281687 → resonance.vibestore.cc，migration 0005／0006 已套用、既有日記 embedding 已補算）。只剩「個人化 Push」未開工。協調中心 FASTWEB-43。"
+    gate:"狀態：Phase 1 與 Phase 2 均已全數完成並上線（main 7bad679 → resonance.vibestore.cc）。Phase 2 四項：30 天情緒趨勢、AI Memory、週報、個人化 Push；migration 已套用到 0007、日記 embedding 已補算、VAPID 金鑰已設定且提醒排程運作中。下一步 Phase 3 社群互動，待需求方排序。協調中心 FASTWEB-43。"
   }
 };
 
