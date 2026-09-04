@@ -163,12 +163,12 @@
 const ROADMAP = {
   product: "回音 (resonance)",
   line: "VibeStore",
-  version: "v1.1",
+  version: "v1.2",
   state: "LIVE",
   deploy: "resonance.vibestore.cc",
   repo: "qqjameqq1/resonance",
   branch: "main",
-  head: "8e5fd26",
+  head: "b6304cd",
   updated: "2026-09-03",
   source: "Multica FASTWEB issues · FASTWEB-28 metadata",
   phases: [
@@ -229,6 +229,7 @@ const ROADMAP = {
     },
   ],
   changelog:[
+    {ver:"v1.2", meta:"2026-09-04 · 留言洗版防護與分頁", desc:"留言限流（每分鐘 5 則／每小時 30 則，滑動視窗，已刪除的留言仍計入額度，限流排在 OpenAI 審核之前）＋留言分頁（items／nextOffset）。線上實測：第 6 則被 429 擋下並附 Retry-After，刪掉一則後再試仍被擋，分頁邊界正確。"},
     {ver:"v1.1", meta:"2026-09-04 · 主題 LIVE — Phase 3 全數完成", desc:"分享快照 AI topics（0010）＋ GET /api/shares/topics 聚合統計 ＋ feed ?topic= 篩選。線上實測：日記產生主題、分享帶著主題、依主題篩選抓得到該則、主題統計不外洩身分或內容，測試資料已清除。Phase 3 社群互動四項全數完成。"},
     {ver:"v1.0", meta:"2026-09-04 · 留言／回覆＋AI Moderation LIVE", desc:"share_comments（0009）＋留言／單層回覆／作者刪除（tombstone）；發表前過 PII＋內容審核，命中回 422 並帶明確原因。已部署上線（main e533a2d），並以真實帳號在線上實測：含個資的留言被擋、乾淨留言可發、留言串不含任何身分欄位，測試資料已清除。"},
     {ver:"v0.9", meta:"2026-09-04 · Phase 3 首發：收藏 LIVE", desc:"share_bookmarks（0008）＋ POST/DELETE /api/shares/:id/bookmark ＋ GET /api/shares/bookmarks（依收藏時間新到舊）；feed 多 viewer 專屬 bookmarkedByMe，前端收藏鈕與「我的收藏」頁。已部署上線（main cb7e2f1）。"},
