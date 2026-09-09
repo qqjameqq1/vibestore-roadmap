@@ -163,12 +163,12 @@
 const ROADMAP = {
   product: "回音 (resonance)",
   line: "VibeStore",
-  version: "v1.3",
+  version: "v2.0",
   state: "LIVE",
   deploy: "resonance.vibestore.cc",
   repo: "qqjameqq1/resonance",
   branch: "main",
-  head: "264d2c3",
+  head: "8370d8c",
   updated: "2026-09-03",
   source: "Multica FASTWEB issues · FASTWEB-28 metadata",
   phases: [
@@ -221,14 +221,15 @@ const ROADMAP = {
     {
       id:"Phase 5", name:"變現與深度洞察", window:"Month 6+",
       items:[
-        {name:"Premium", status:"plan", refs:[]},
-        {name:"Deep Insight", status:"plan", refs:[]},
-        {name:"Monthly Story", status:"plan", refs:[]},
-        {name:"Life Timeline", status:"plan", refs:[]},
+        {name:"Premium", status:"wip", refs:["FASTWEB-48"], note:"權益層已上線（PREMIUM_FEATURES＋402 語意），但 PREMIUM_ENFORCED 預設關閉、正式站未開啟、也未接任何金流——三個功能目前所有人都能用。免費／付費怎麼分與要不要接金流屬商業決策，待需求方定案後才開旗標"},
+        {name:"Deep Insight", status:"done", refs:["FASTWEB-48"], note:"GET /api/insights/deep：90 天區間的心情分佈、反覆出現的主題與 AI 洞察。已上線並實測"},
+        {name:"Monthly Story", status:"done", refs:["FASTWEB-49"], note:"GET /api/insights/monthly-story：把一個月的日記收成敘事，沿用週報的快取模式。已上線並實測"},
+        {name:"Life Timeline", status:"done", refs:["FASTWEB-48"], note:"GET /api/insights/timeline：把重要時刻串成時間軸。已上線並實測"},
       ]
     },
   ],
   changelog:[
+    {ver:"v2.0", meta:"2026-09-04 · Phase 5 上線 — 路線圖主體完成", desc:"Monthly Story、Deep Insight、Life Timeline 三項深度洞察，加上 Premium 權益層與留言通知，全部進 main（8370d8c）並部署（migration 到 0014）。線上以免費帳號實測：三項功能都回 200（未被付費牆擋住），/api/billing/plan 回 plan=free、enforced=false、三項 included=true，既有免費功能全部正常。Premium 未強制、未接金流，等商業決策。"},
     {ver:"v1.3", meta:"2026-09-04 · Phase 4 目標與挑戰 LIVE", desc:"小目標＋7／14／30 天挑戰＋每日打卡＋衍生 Progress（0011），以及依自己日記主題產生的 AI 建議小目標。線上實測：打卡 idempotent、取消打卡正確、durationDays 驗證回 400、別人的 goal id 一律 404（不是 403）、AI 建議三則且都標明呼應的主題。Phase 4 三項全數完成。"},
     {ver:"v1.2", meta:"2026-09-04 · 留言洗版防護與分頁", desc:"留言限流（每分鐘 5 則／每小時 30 則，滑動視窗，已刪除的留言仍計入額度，限流排在 OpenAI 審核之前）＋留言分頁（items／nextOffset）。線上實測：第 6 則被 429 擋下並附 Retry-After，刪掉一則後再試仍被擋，分頁邊界正確。"},
     {ver:"v1.1", meta:"2026-09-04 · 主題 LIVE — Phase 3 全數完成", desc:"分享快照 AI topics（0010）＋ GET /api/shares/topics 聚合統計 ＋ feed ?topic= 篩選。線上實測：日記產生主題、分享帶著主題、依主題篩選抓得到該則、主題統計不外洩身分或內容，測試資料已清除。Phase 3 社群互動四項全數完成。"},
@@ -245,12 +246,12 @@ const ROADMAP = {
     {ver:"Phase 0", meta:"視覺驗證", desc:"AI 日記共鳴 App 定位與 14 張手機畫面視覺稿。"},
   ],
   next:{
-    title:"Phase 4 全數完成 — 只剩 Phase 5",
+    title:"Phase 0–5 功能面全數上線 — 只剩 Premium 商業決策",
     items:[
-      {n:"Phase 5 變現與深度洞察", d:"Premium、Deep Insight、Monthly Story、Life Timeline。路線圖最後一段。"},
-      {n:"真實使用回歸", d:"線上已可走完整條：日記→AI 回應（含記憶）→匿名分享→我也是／收藏／留言→相近分享／主題→洞察／週報→提醒→小目標與挑戰。"},
+      {n:"Premium 商業決策（卡在需求方）", d:"免費／付費怎麼分、要不要接金流。決定後才把 PREMIUM_ENFORCED 打開；在那之前不會有任何功能被鎖。"},
+      {n:"真實使用回歸", d:"整條流程線上皆可走通並已回歸驗證；建議需求方自己走一輪體驗。"},
     ],
-    gate:"狀態：Phase 1～4 全數完成並上線（main 264d2c3 → resonance.vibestore.cc，migration 到 0011）。Phase 4 的打卡、進度、隱私（別人的 goal id 回 404）與 AI 建議都已用真實帳號在線上實測通過。只剩 Phase 5 變現與深度洞察。協調中心 FASTWEB-47。"
+    gate:"狀態：Phase 0–5 的功能面全數完成並上線（main 8370d8c → resonance.vibestore.cc，migration 到 0014），另含留言通知。線上以免費帳號實測：monthly-story／deep／timeline 皆 200，billing/plan 回 plan=free、enforced=false、三項 included=true，既有免費功能未受影響。唯一未完成的是 Premium 的商業決策（免費／付費劃分與金流），屬需求方決定；在那之前權益層不強制。"
   }
 };
 
